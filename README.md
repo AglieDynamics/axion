@@ -29,6 +29,7 @@ public/                    Copied to the site root as-is
   robots.txt, sitemap.xml
 src/
   main.js                  Entry: registers GSAP plugins and initialises each module
+  data/papers.js           Citation data for the research library, keyed by DOI
   modules/                 One module per behaviour
     preferences.js         Reduced-motion, fine-pointer and data-saver checks
     when-visible.js        IntersectionObserver helper ("run once when on screen")
@@ -38,6 +39,7 @@ src/
     operating-states.js    ANDRA four-state rail
     authority-ladder.js    R1–R5 agent authority tabs
     stack-layers.js        L1–L3 isometric architecture stack
+    library.js             Research library: search, citations, live OpenAlex counts
     counters.js            Digital Future Fund count-up figures
     network-canvas.js      Animated node network behind the fund section
     case-track.js          Business-case carousel controls
@@ -56,6 +58,12 @@ src/
 ```
 
 Vite fingerprints everything under `src/assets/` at build time, so those files can be cached indefinitely. The `public/` files keep stable names because the social and SEO meta tags reference them by absolute URL on `https://axiontechnology.foundation/`.
+
+## Research library
+
+To add a paper, copy a `.paper` item in `index.html` (give its `cite-N` id a new number, in both `id` and `aria-controls`), add an entry with the same lower-case DOI to `src/data/papers.js`, and add a `ScholarlyArticle` to the JSON-LD graph.
+
+Citation counts and topics are fetched in the visitor's browser from the public [OpenAlex API](https://docs.openalex.org/), with no key. If it cannot be reached, the static catalogue is shown instead.
 
 ## Motion and accessibility
 
