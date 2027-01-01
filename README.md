@@ -22,6 +22,9 @@ npm run lint      # ESLint
 index.html                 Page markup, SEO meta and JSON-LD
 api/
   subscribe.js             Vercel Function: emails new-subscriber notifications (see below)
+  admin/                   Vercel Functions behind /admin: sign-in and paper changes
+admin/index.html           Research admin page (/admin)
+lib/                       Paper validation and rendering, admin session, GitHub storage
 public/                    Copied to the site root as-is
   favicon.png, apple-touch-icon.png
   logo.png                 Organization logo referenced by JSON-LD
@@ -29,7 +32,8 @@ public/                    Copied to the site root as-is
   robots.txt, sitemap.xml
 src/
   main.js                  Entry: registers GSAP plugins and initialises each module
-  data/papers.js           Citation data for the research library, keyed by DOI
+  admin/                   Script and styles for /admin
+  data/papers.json         Research library catalogue, edited through /admin
   modules/                 One module per behaviour
     preferences.js         Reduced-motion, fine-pointer and data-saver checks
     when-visible.js        IntersectionObserver helper ("run once when on screen")
@@ -61,7 +65,20 @@ Vite fingerprints everything under `src/assets/` at build time, so those files c
 
 ## Research library
 
-To add a paper, copy a `.paper` item in `index.html` (give its `cite-N` id a new number, in both `id` and `aria-controls`), add an entry with the same lower-case DOI to `src/data/papers.js`, and add a `ScholarlyArticle` to the JSON-LD graph.
+Add, edit and remove papers at **/admin**. Each change is committed to `src/data/papers.json` on `main`, and Vercel redeploys the site with it. The build writes the visible list and the `ScholarlyArticle` JSON-LD from that file (`lib/papers-html.js`), so it can also be edited by hand.
+
+### Setting up /admin
+
+Add these in Vercel → Project → Settings → Environment Variables, for **Production** only, then redeploy:
+
+| Name | Value |
+|---|---|
+| `ADMIN_PASSWORD` | A long, unique password (at least 12 characters) |
+| `GITHUB_TOKEN` | A GitHub fine-grained personal access token limited to this repository, with **Contents: Read and write** and nothing else |
+| `GITHUB_REPO` | Optional. Defaults to `AglieDynamics/axion` |
+| `GITHUB_BRANCH` | Optional. Defaults to `main` |
+
+If `main` is protected, the token's owner must be allowed to push to it. Fine-grained tokens expire, so renew the token before then. Sessions last eight hours; changing the password or token signs everybody out. Wrong passwords are only slowed down, so consider a Vercel Firewall rate limit on `/api/admin/session`.
 
 Citation counts and topics are fetched in the visitor's browser from the public [OpenAlex API](https://docs.openalex.org/), with no key. If it cannot be reached, the static catalogue is shown instead.
 

@@ -13,8 +13,8 @@ export default [
     },
   },
   {
-    // Vercel Functions run on Node.js
-    files: ['api/**/*.js'],
+    // Vercel Functions and build code run on Node.js
+    files: ['api/**/*.js', 'lib/**/*.js'],
     languageOptions: {
       globals: globals.node,
     },

@@ -254,6 +254,10 @@
   border-left: 1px solid var(--line);
 }
 
+.p-stats > :only-child {
+  grid-column: 1/-1;
+}
+
 .p-stats b {
   display: block;
   font: 700 34px/1 var(--display);

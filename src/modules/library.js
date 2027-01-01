@@ -1,4 +1,4 @@
-import { papers } from '../data/papers.js';
+import papers from '../data/papers.json';
 
 const OPENALEX_WORKS = 'https://api.openalex.org/works';
 const OPENALEX_TIMEOUT_MS = 9000;
@@ -17,7 +17,7 @@ export function initLibrary() {
   const items = [...document.querySelectorAll('#libList .paper')];
   for (const item of items) initCitation(item);
   initSearch(items);
-  loadOpenAlexMetadata(items);
+  if (items.length > 0) loadOpenAlexMetadata(items);
 }
 
 function initSearch(items) {
@@ -80,22 +80,22 @@ function initCitation(item) {
   });
 }
 
-function formatApa({ authors, year, titleSentence, type, venue, doi }) {
+function formatApa({ authors, date, titleSentence, type, venue, doi }) {
   const names = authors.map(({ given, family }) => {
     const initials = given.split(/\s+/).map((name) => `${name[0]}.`);
     return `${family}, ${initials.join(' ')}`;
   });
   const last = names.pop();
   const byline = names.length ? `${names.join(', ')}, & ${last}` : last;
-  return `${byline} (${year}). ${titleSentence} [${type}]. ${venue}. https://doi.org/${doi}`;
+  return `${byline} (${date.slice(0, 4)}). ${titleSentence} [${type}]. ${venue}. https://doi.org/${doi}`;
 }
 
-function formatBibtex({ bibkey, title, authors, year, venue, doi }) {
+function formatBibtex({ bibkey, title, authors, date, venue, doi }) {
   const byline = authors.map(({ given, family }) => `${family}, ${given}`).join(' and ');
   return `@misc{${bibkey},
   title        = {${title}},
   author       = {${byline}},
-  year         = {${year}},
+  year         = {${date.slice(0, 4)}},
   howpublished = {${venue}},
   doi          = {${doi}},
   url          = {https://doi.org/${doi}}

@@ -226,41 +226,6 @@
      "name": "ANDRA (AI-Native Dual-Running Architecture)",
      "description": "A method for running AI-native operations in parallel with legacy systems across four operating states, with agent authority bands, Agent Authority Cards and an economics scorecard, delivered in 90-day waves mapped onto TOGAF.",
      "inDefinedTermSet": "https://axiontechnology.foundation/#method"
-    },
-    {
-     "@type": "ScholarlyArticle",
-     "@id": "https://doi.org/10.2139/ssrn.5091736",
-     "headline": "Harnessing The Power of Blockchain In Growth Markets: An Overview of Agile Dynamics Tech's Report",
-     "name": "Harnessing The Power of Blockchain In Growth Markets: An Overview of Agile Dynamics Tech's Report",
-     "author": [
-      {
-       "@type": "Person",
-       "name": "Olayimika Oyebanji"
-      },
-      {
-       "@type": "Person",
-       "name": "Paul Lalovich"
-      }
-     ],
-     "datePublished": "2025-02-18",
-     "identifier": {
-      "@type": "PropertyValue",
-      "propertyID": "DOI",
-      "value": "10.2139/ssrn.5091736"
-     },
-     "url": "https://doi.org/10.2139/ssrn.5091736",
-     "sameAs": [
-      "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5091736",
-      "https://www.researchgate.net/publication/389118181_Harnessing_The_Power_of_Blockchain_In_Growth_Markets_An_Overview_of_Agile_Dynamics_Tech's_Report"
-     ],
-     "keywords": "Blockchain technology, Growth markets, Mass adoption",
-     "publisher": {
-      "@type": "Organization",
-      "name": "SSRN"
-     },
-     "isPartOf": {
-      "@id": "https://axiontechnology.foundation/#website"
-     }
     }
    ]
   }
@@ -472,40 +437,12 @@
           <span class="sr">Search the research library</span>
           <input type="search" id="libQ" placeholder="Search titles, authors and topics" autocomplete="off">
         </label>
-        <p class="lib-status" id="libStatus" role="status"><i aria-hidden="true"></i><span id="libCount">1 paper</span><span class="lib-src" id="libSrc">Catalogue</span></p>
+        <p class="lib-status" id="libStatus" role="status"><i aria-hidden="true"></i><span id="libCount"><!-- papers:count --></span><span class="lib-src" id="libSrc">Catalogue</span></p>
       </div>
 
-      <!-- Each paper needs a matching entry (same DOI) in src/data/papers.js. -->
+      <!-- Filled in at build time from src/data/papers.json, which the /admin page edits. -->
       <ol class="lib-list" id="libList">
-        <li class="paper rv" data-doi="10.2139/ssrn.5091736">
-          <div class="p-main">
-            <div class="p-meta"><span class="p-type">Working paper</span><span>SSRN</span><time datetime="2025-02-18">Feb 2025</time></div>
-            <h3 class="p-title"><a href="https://doi.org/10.2139/ssrn.5091736" target="_blank" rel="noopener">Harnessing The Power of Blockchain In Growth Markets: An Overview of Agile Dynamics Tech's Report</a></h3>
-            <p class="p-authors">Olayimika Oyebanji, Paul Lalovich</p>
-            <p class="p-sum">A seven-page overview of Agile Dynamics' 94-page feasibility study, Disrupt and Innovate. It sets out why growth markets need technology sovereignty, the blockchain trends that matter to them, the main barriers to implementation, and the benefits of adoption.</p>
-            <ul class="p-tags" aria-label="Keywords"><li>Blockchain technology</li><li>Growth markets</li><li>Mass adoption</li></ul>
-          </div>
-          <div class="p-side">
-            <div class="p-stats">
-              <div><b class="p-cites" aria-live="polite">&ndash;</b><span>Citations, OpenAlex</span></div>
-              <div><b>7</b><span>Pages</span></div>
-            </div>
-            <div class="p-actions">
-              <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5091736" target="_blank" rel="noopener"><span>Read the paper <small>SSRN</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-              <a href="https://www.researchgate.net/publication/389118181_Harnessing_The_Power_of_Blockchain_In_Growth_Markets_An_Overview_of_Agile_Dynamics_Tech's_Report" target="_blank" rel="noopener"><span>ResearchGate</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-              <a class="p-oa" href="https://api.openalex.org/works/doi:10.2139/ssrn.5091736" target="_blank" rel="noopener"><span>OpenAlex record <small class="p-oa-note">DOI 10.2139/ssrn.5091736</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-              <button type="button" class="p-cite-btn" aria-expanded="false" aria-controls="cite-0"><span>Cite this paper</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-            </div>
-          </div>
-          <div class="p-cite" id="cite-0" hidden>
-            <div class="cite-tabs" role="group" aria-label="Citation format">
-              <button type="button" data-fmt="apa" aria-pressed="true">APA</button>
-              <button type="button" data-fmt="bibtex" aria-pressed="false">BibTeX</button>
-            </div>
-            <pre class="cite-text" tabindex="0"></pre>
-            <div class="cite-row"><button type="button" class="btn btn-ghost cite-copy"><span>Copy citation</span></button><span class="cite-msg" role="status"></span></div>
-          </div>
-        </li>
+        <!-- papers:list -->
       </ol>
       <p class="lib-empty" id="libEmpty" hidden>No papers match that search.</p>
 
