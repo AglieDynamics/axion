@@ -1,5 +1,5 @@
 import { gsap } from 'gsap';
-import heroVideoUrl from '../assets/video/hero-hong-kong.mp4';
+import heroVideoUrl from '../assets/video/hero-axion.mp4';
 import { prefersReducedMotion, prefersSavedData } from './preferences.js';
 
 /** Delay after window load before fetching the hero video, so it never competes with first paint. */
